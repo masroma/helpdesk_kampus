@@ -2,21 +2,15 @@
 
 // Pratinjau tampilan dengan data contoh. Hanya dimuat di lingkungan local dan testing.
 
-use Illuminate\Auth\GenericUser;
+use App\Enums\UserRole;
+use App\Models\User;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('pratinjau')->group(function () {
-    $user = fn () => auth()->setUser(new GenericUser([
-        'id' => 0,
+    $user = fn () => auth()->setUser((new User)->forceFill([
         'name' => 'Contoh Pengguna',
         'unit' => 'Unit Contoh',
-        'role' => new class
-        {
-            public function label(): string
-            {
-                return 'Mahasiswa';
-            }
-        },
+        'role' => UserRole::Mahasiswa,
     ]));
 
     Route::get('dashboard', function () use ($user) {

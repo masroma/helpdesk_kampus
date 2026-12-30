@@ -29,6 +29,27 @@ Saat mengubah tampilan, jalankan `npm run dev` di terminal kedua supaya perubaha
 - **Warna:** ubah nilai `--color-brand-*` di `resources/css/app.css`. Warna sekarang masih tebakan.
 - **Komponen:** lihat contohnya di `/pratinjau/komponen` dan `/pratinjau/dashboard`. Keduanya memakai data contoh dan hanya ada saat `APP_ENV=local`.
 
+## Login dan peran
+
+Ada tiga peran: `pegawai`, `mahasiswa`, dan `petugas` (petugas helpdesk). Pengguna masuk dengan email, NIM, atau NIP beserta kata sandi.
+
+Isi akun contoh di komputer sendiri dengan `php artisan db:seed`. Kata sandi semuanya `password`:
+
+| Peran | Email | NIM/NIP |
+| --- | --- | --- |
+| Petugas | petugas@example.com | P0001 |
+| Pegawai | pegawai@example.com | P0002 |
+| Mahasiswa | mahasiswa@example.com | M0001 |
+
+Akun contoh tidak dibuat di luar lingkungan `local` dan `testing`.
+
+Batasi rute per peran dengan middleware `role`:
+
+```php
+Route::middleware(['auth', 'role:petugas'])->group(...);
+Route::middleware(['auth', 'role:pegawai,mahasiswa'])->group(...);
+```
+
 ## Memakai MySQL atau MariaDB
 
 Buat database kosong, lalu ubah bagian ini di `.env`:

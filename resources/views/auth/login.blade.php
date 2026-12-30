@@ -6,7 +6,7 @@
                 <h1 class="text-2xl font-semibold tracking-tight text-slate-900">Masuk ke Helpdesk</h1>
                 <p class="mt-2 text-sm text-slate-600">Untuk pegawai dan mahasiswa Universitas Paramadina.</p>
 
-                <form method="POST" action="{{ Route::has('login.store') ? route('login.store') : '#' }}" class="mt-8 space-y-5">
+                <form method="POST" action="{{ route('login.store') }}" class="mt-8 space-y-5">
                     @csrf
                     <x-input name="login" label="Email, NIM, atau NIP" required autofocus autocomplete="username" autocapitalize="none" spellcheck="false" />
                     <x-input name="password" type="password" label="Kata sandi" required autocomplete="current-password" />

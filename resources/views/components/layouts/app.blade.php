@@ -3,7 +3,7 @@
     $user = auth()->user();
     $role = $user?->role?->label();
     // Petugas menangani tiket, bukan membuatnya.
-    $isPetugas = $user && method_exists($user, 'isPetugas') && $user->isPetugas();
+    $isPetugas = (bool) $user?->isPetugas();
     $menu = collect([
         ['label' => 'Beranda', 'icon' => 'home', 'route' => 'dashboard'],
         ['label' => 'Tiket', 'icon' => 'ticket', 'route' => 'tickets.index'],
@@ -18,7 +18,7 @@
 
     <header class="sticky top-0 z-20 border-b border-slate-200 bg-white">
         <div class="mx-auto flex h-16 max-w-6xl items-center gap-8 px-4 sm:px-6">
-            <a href="{{ Route::has('dashboard') ? route('dashboard') : url('/') }}" class="rounded"><x-logo /></a>
+            <a href="{{ route('dashboard') }}" class="rounded"><x-logo /></a>
 
             <nav aria-label="Menu utama" class="hidden h-full items-stretch gap-1 md:flex">
                 @foreach ($menu as $item)
@@ -47,7 +47,7 @@
                             <p class="truncate text-sm font-medium text-slate-900">{{ $user->name }}</p>
                             <p class="text-xs text-slate-600">{{ collect([$role, $user->unit])->filter()->join(', ') }}</p>
                         </div>
-                        <form method="POST" action="{{ Route::has('logout') ? route('logout') : '#' }}" class="pt-2">
+                        <form method="POST" action="{{ route('logout') }}" class="pt-2">
                             @csrf
                             <button class="flex min-h-11 w-full items-center gap-2.5 rounded-lg px-3 text-sm font-medium text-slate-800 hover:bg-slate-50"><x-icon name="logout" />Keluar</button>
                         </form>

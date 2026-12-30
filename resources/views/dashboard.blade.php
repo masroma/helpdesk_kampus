@@ -8,7 +8,7 @@
     $recentTickets ??= [];
     $user = auth()->user();
     $name = $user?->name;
-    $canCreate = Route::has('tickets.create') && ! ($user && method_exists($user, 'isPetugas') && $user->isPetugas());
+    $canCreate = Route::has('tickets.create') && ! $user?->isPetugas();
 @endphp
 <x-layouts.app :title="$name ? 'Halo, '.Str::before($name, ' ') : 'Beranda'">
     @if ($canCreate)
