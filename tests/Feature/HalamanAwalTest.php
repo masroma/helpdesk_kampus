@@ -6,10 +6,8 @@ use Tests\TestCase;
 
 class HalamanAwalTest extends TestCase
 {
-    public function test_halaman_awal_bisa_dibuka(): void
+    public function test_halaman_awal_mengarah_ke_login(): void
     {
-        $this->withoutVite();
-
-        $this->get('/')->assertOk()->assertSee('Helpdesk');
+        $this->get('/')->assertRedirect('/login');
     }
 }
