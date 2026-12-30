@@ -50,6 +50,17 @@ Route::middleware(['auth', 'role:petugas'])->group(...);
 Route::middleware(['auth', 'role:pegawai,mahasiswa'])->group(...);
 ```
 
+## Alur tiket
+
+`baru` → `diproses` ⇄ `menunggu` (balasan pelapor) → `selesai` → `ditutup`
+
+- Pegawai dan mahasiswa membuat tiket dan hanya melihat tiketnya sendiri. Petugas melihat semua tiket.
+- Petugas mengambil tiket, membalas, lalu menandainya selesai. Balasan pertama petugas otomatis mengambil tiket.
+- Balasan pelapor pada tiket selesai membukanya kembali. Pelapor menutup tiket kalau masalahnya sudah beres.
+- Semua perubahan status ada di `app/Services/TicketWorkflow.php`, dan hak aksesnya di `app/Policies/TicketPolicy.php`.
+
+Isi kategori awal di server dengan `php artisan db:seed --class=TicketCategorySeeder`. Perintah ini aman dijalankan ulang.
+
 ## Memakai MySQL atau MariaDB
 
 Buat database kosong, lalu ubah bagian ini di `.env`:
