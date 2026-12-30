@@ -1,0 +1,71 @@
+# Helpdesk Kampus
+
+Aplikasi helpdesk internal Universitas Paramadina untuk pegawai dan mahasiswa. Dibuat dengan Laravel 13, Blade, dan Tailwind CSS 4.
+
+## Kebutuhan
+
+- PHP 8.3 atau lebih baru, dengan ekstensi `pdo_sqlite` (atau `pdo_mysql` untuk MySQL)
+- Composer 2
+- Node.js 22.12 atau lebih baru, beserta npm
+
+## Menjalankan di komputer sendiri
+
+```bash
+git clone https://github.com/masroma/helpdesk_kampus.git
+cd helpdesk_kampus
+composer setup
+php artisan serve
+```
+
+Buka http://localhost:8000.
+
+`composer setup` memasang paket, membuat `.env` dari `.env.example`, membuat `APP_KEY`, menjalankan migrasi, dan membangun CSS serta JavaScript. Database bawaannya SQLite, jadi tidak perlu memasang server database.
+
+Saat mengubah tampilan, jalankan `npm run dev` di terminal kedua supaya perubahan langsung terlihat.
+
+## Memakai MySQL atau MariaDB
+
+Buat database kosong, lalu ubah bagian ini di `.env`:
+
+```dotenv
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=helpdesk_kampus
+DB_USERNAME=isi_username
+DB_PASSWORD=isi_password
+```
+
+Setelah itu jalankan `php artisan migrate`.
+
+## Prefix tabel
+
+Semua tabel berawalan `helpdesk_`, misalnya `helpdesk_users`. Awalan ditambahkan otomatis dari `DB_PREFIX`, jadi di migrasi dan model cukup tulis nama tanpa awalan:
+
+```php
+Schema::create('tickets', ...); // menjadi helpdesk_tickets
+```
+
+Pada SQL mentah, tulis nama lengkapnya. Jangan mengubah `DB_PREFIX` setelah migrasi dijalankan.
+
+## Tes
+
+```bash
+php artisan test          # tes aplikasi
+vendor/bin/pint --test    # kerapian kode PHP
+```
+
+## Memasang di server
+
+Di `.env` server, isi `APP_ENV=production`, `APP_DEBUG=false`, dan `APP_URL` dengan alamat aplikasi. Lalu jalankan:
+
+```bash
+composer install --no-dev --optimize-autoloader
+npm ci && npm run build
+php artisan migrate --force
+php artisan optimize
+```
+
+Jalankan `php artisan key:generate` sekali saja, saat pemasangan pertama. Aktifkan OPcache di PHP supaya aplikasi lebih cepat, dan arahkan web server ke folder `public`.
+
+File `.env` berisi rahasia dan tidak boleh masuk ke Git.
