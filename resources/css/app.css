@@ -8,15 +8,15 @@
     --font-sans: ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 
-    /* Warna kampus: masih TEBAKAN, belum dikonfirmasi. Seluruh aplikasi mengambil warna dari sini. */
-    --color-brand-50: #f1f5fb;
-    --color-brand-100: #dfe9f6;
-    --color-brand-200: #c0d3ed;
-    --color-brand-500: #3b6db8;
-    --color-brand-600: #27549b;
-    --color-brand-700: #1d427e;
-    --color-brand-800: #183563;
-    --color-brand-900: #142b4f;
+    /* brand-700 adalah biru logo di paramadina.ac.id. Tingkat lainnya turunan dari warna itu. */
+    --color-brand-50: #eff6fb;
+    --color-brand-100: #dbeaf4;
+    --color-brand-200: #b6d4e7;
+    --color-brand-500: #2f83b8;
+    --color-brand-600: #1a70a6;
+    --color-brand-700: #116295;
+    --color-brand-800: #0e4f78;
+    --color-brand-900: #0c3c5b;
 }
 
 @layer base {
