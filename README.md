@@ -25,8 +25,8 @@ Saat mengubah tampilan, jalankan `npm run dev` di terminal kedua supaya perubaha
 
 ## Mengubah tampilan
 
-- **Logo:** simpan file resmi sebagai `public/images/logo-paramadina.svg` atau `.png`. Kotak "Logo sementara" langsung berganti.
-- **Warna:** ubah nilai `--color-brand-*` di `resources/css/app.css`. Warna sekarang masih tebakan.
+- **Logo:** ganti `public/images/logo-paramadina.png`. File sekarang diambil dari paramadina.ac.id.
+- **Warna:** ubah nilai `--color-brand-*` di `resources/css/app.css`. Biru utamanya `#116295`, sama dengan biru di logo.
 - **Komponen:** lihat contohnya di `/pratinjau/komponen` dan `/pratinjau/dashboard`. Keduanya memakai data contoh dan hanya ada saat `APP_ENV=local`.
 
 ## Login dan peran
