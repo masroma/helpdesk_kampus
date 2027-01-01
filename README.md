@@ -23,6 +23,12 @@ Buka http://localhost:8000.
 
 Saat mengubah tampilan, jalankan `npm run dev` di terminal kedua supaya perubahan langsung terlihat.
 
+## Mengubah tampilan
+
+- **Logo:** ganti `public/images/logo-paramadina.png`. File sekarang diambil dari paramadina.ac.id.
+- **Warna:** ubah nilai `--color-brand-*` di `resources/css/app.css`. Biru utamanya `#116295`, sama dengan biru di logo.
+- **Komponen:** lihat contohnya di `/pratinjau/komponen` dan `/pratinjau/dashboard`. Keduanya memakai data contoh dan hanya ada saat `APP_ENV=local`.
+
 ## Login dan peran
 
 Ada tiga peran: `pegawai`, `mahasiswa`, dan `petugas` (petugas helpdesk). Pengguna masuk dengan email, NIM, atau NIP beserta kata sandi.

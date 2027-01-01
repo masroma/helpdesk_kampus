@@ -1,39 +1,33 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Masuk - {{ config('app.name') }}</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-</head>
-<body class="flex min-h-screen items-center justify-center bg-white p-6 text-slate-900">
-    <main class="w-full max-w-sm">
-        <h1 class="text-2xl font-semibold">Masuk ke Helpdesk</h1>
-        <p class="mt-1 text-sm text-slate-600">Untuk pegawai dan mahasiswa Universitas Paramadina.</p>
+<x-layouts.base title="Masuk">
+    <div class="grid min-h-dvh lg:grid-cols-2">
+        <main class="flex flex-col px-5 py-6 sm:px-10 lg:px-16">
+            <x-logo />
+            <div class="mx-auto w-full max-w-sm py-12 sm:my-auto">
+                <h1 class="text-2xl font-semibold tracking-tight text-slate-900">Masuk ke Helpdesk</h1>
+                <p class="mt-2 text-sm text-slate-600">Untuk pegawai dan mahasiswa Universitas Paramadina.</p>
 
-        <form method="POST" action="{{ route('login.store') }}" class="mt-8 space-y-5">
-            @csrf
-            <div>
-                <label for="login" class="block text-sm font-medium">Email, NIM, atau NIP</label>
-                <input id="login" name="login" value="{{ old('login') }}" required autofocus autocomplete="username"
-                    class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base">
-                @error('login')
-                    <p role="alert" class="mt-1 text-sm text-red-700">{{ $message }}</p>
-                @enderror
+                <form method="POST" action="{{ route('login.store') }}" class="mt-8 space-y-5">
+                    @csrf
+                    <x-input name="login" label="Email, NIM, atau NIP" required autofocus autocomplete="username" autocapitalize="none" spellcheck="false" />
+                    <x-input name="password" type="password" label="Kata sandi" required autocomplete="current-password" />
+                    <x-checkbox name="remember" label="Tetap masuk di perangkat ini" />
+                    <x-button class="w-full">Masuk</x-button>
+                </form>
             </div>
-            <div>
-                <label for="password" class="block text-sm font-medium">Kata sandi</label>
-                <input id="password" name="password" type="password" required autocomplete="current-password"
-                    class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base">
-                @error('password')
-                    <p role="alert" class="mt-1 text-sm text-red-700">{{ $message }}</p>
-                @enderror
+        </main>
+
+        <aside class="hidden items-center border-l border-slate-200 bg-brand-50 px-16 lg:flex">
+            <div class="max-w-md">
+                <h2 class="text-3xl font-semibold leading-tight tracking-tight text-balance text-brand-900">Ada kendala di kampus? Sampaikan lewat satu tempat.</h2>
+                <ol class="mt-10 space-y-6 text-slate-700">
+                    @foreach (['Buat tiket' => 'Ceritakan kendalanya dengan singkat.', 'Pantau statusnya' => 'Lihat kapan tiketmu mulai ditangani.', 'Terima balasan' => 'Petugas menjawab langsung di tiketmu.'] as $step => $text)
+                        <li class="flex gap-4">
+                            <span class="grid size-8 shrink-0 place-items-center rounded-full bg-white text-sm font-semibold text-brand-700" aria-hidden="true">{{ $loop->iteration }}</span>
+                            <span><strong class="block font-semibold text-slate-900">{{ $step }}</strong>{{ $text }}</span>
+                        </li>
+                    @endforeach
+                </ol>
             </div>
-            <label class="flex items-center gap-2 text-sm">
-                <input type="checkbox" name="remember" value="1"> Ingat saya
-            </label>
-            <button class="w-full rounded-lg bg-blue-900 px-4 py-3 font-medium text-white hover:bg-blue-800">Masuk</button>
-        </form>
-    </main>
-</body>
-</html>
+        </aside>
+    </div>
+</x-layouts.base>
