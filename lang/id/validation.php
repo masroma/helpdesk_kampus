@@ -26,11 +26,17 @@ return [
     'unique' => ':Attribute sudah dipakai.',
 
     'attributes' => [
+        'assigned_to' => 'penanggung jawab',
+        'body' => 'balasan',
+        'category_id' => 'kategori',
+        'description' => 'penjelasan',
         'email' => 'email',
         'login' => 'email, NIM, atau NIP',
         'name' => 'nama',
         'nomor_induk' => 'NIM atau NIP',
         'password' => 'kata sandi',
+        'priority' => 'prioritas',
+        'subject' => 'judul',
         'unit' => 'unit',
     ],
 ];
